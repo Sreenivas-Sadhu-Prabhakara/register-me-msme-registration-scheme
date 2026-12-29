@@ -116,6 +116,12 @@
     if (!inv || !inv.ok || !tov || !tov.ok) {
       return Object.assign({ status: "incomplete" }, base);
     }
+    // An exports figure that was typed but will not parse must not be silently
+    // dropped to zero — that would classify on the gross turnover and show too
+    // high a class. Treat it like any other invalid figure: incomplete.
+    if (exp && !exp.ok && !exp.empty) {
+      return Object.assign({ status: "incomplete" }, base);
+    }
     var investment = inv.minor;
     var turnoverGross = tov.minor;
     var exportsMinor = exp && exp.ok ? exp.minor : 0;

@@ -99,6 +99,13 @@ test("an invalid figure is incomplete, not silently zero", () => {
   const v = C.classify({ investment: P("20,00,000"), turnover: P("80,50"), exports: null });
   assert.equal(v.status, "incomplete");
 });
+test("an invalid exports figure is incomplete, not silently dropped to zero", () => {
+  // inv 2 cr, turnover 12 cr both valid, but exports typed as a decimal comma.
+  // It must not classify on the gross 12 cr turnover (which would read Small).
+  const v = C.classify({ investment: P("2,00,00,000"), turnover: P("12,00,00,000"), exports: P("80,50") });
+  assert.equal(v.status, "incomplete");
+  assert.equal(v.className, undefined);
+});
 test("classification always carries the limits and source it used", () => {
   const v = C.classify({ investment: null, turnover: null, exports: null });
   assert.ok(Array.isArray(v.limits) && v.limits.length === 3);

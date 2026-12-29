@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Register Me — MSME registration wizard (Udyam IN / DTI PH) · Open MSME</title>
+  <meta name="description" content="A free, step-by-step wizard that classifies your enterprise, lists the exact fields and documents, and hands you off to the official Udyam (India) or DTI (Philippines) portal — registration is free, no touts.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Register Me — MSME registration wizard · Open MSME">
+  <meta property="og:description" content="Classify your enterprise and prepare a free Udyam or DTI business-name registration, then register on the official portal.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">register me</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Retail · India &amp; Philippines</div>
+        <h1>Register your business — free, on the official portal</h1>
+        <p class="lede">A step-by-step wizard that classifies your enterprise, lists the exact fields and documents you will be asked for, and sends you to the government portal to register. It does not register you and it never charges a fee.</p>
+        <div class="who">
+          <span class="pill">Kirana &amp; sari-sari owners</span>
+          <span class="pill reg">Udyam (IN) · DTI (PH)</span>
+          <span class="pill">No touts</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs">
+        <div class="seg" role="group" aria-label="Country">
+          <button type="button" data-tab="in" aria-pressed="true">🇮🇳 India · Udyam MSME</button>
+          <button type="button" data-tab="ph" aria-pressed="false">🇵🇭 Philippines · DTI business name</button>
+        </div>
+      </div>
+
+      <!-- ================= INDIA ================= -->
+      <div id="panel-in" class="panel">
+        <div class="cols calc">
+          <section class="card">
+            <h2>1 · Classify your enterprise</h2>
+            <p class="hint">Enter rupee amounts. You can type <code>10,00,000</code> or <code>100000</code>.</p>
+
+            <div class="field">
+              <label for="in-investment">Investment in plant, machinery or equipment</label>
+              <div class="inp has-pre">
+                <span class="pre">₹</span>
+                <input type="text" id="in-investment" inputmode="decimal" autocomplete="off" aria-describedby="in-investment-err" placeholder="e.g. 8,00,000">
+              </div>
+              <div class="errline" id="in-investment-err" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="in-turnover">Annual turnover</label>
+              <div class="inp has-pre">
+                <span class="pre">₹</span>
+                <input type="text" id="in-turnover" inputmode="decimal" autocomplete="off" aria-describedby="in-turnover-err" placeholder="e.g. 45,00,000">
+              </div>
+              <div class="errline" id="in-turnover-err" role="alert"></div>
+            </div>
+
+            <div class="field">
+              <label for="in-exports">Of which, export sales <span class="hint">excluded from turnover</span></label>
+              <div class="inp has-pre">
+                <span class="pre">₹</span>
+                <input type="text" id="in-exports" inputmode="decimal" autocomplete="off" aria-describedby="in-exports-err" placeholder="0">
+              </div>
+              <div class="errline" id="in-exports-err" role="alert"></div>
+            </div>
+          </section>
+
+          <section class="card sticky">
+            <h2>Your class</h2>
+            <div class="result-primary">
+              <div class="k">MSME classification</div>
+              <div class="v" id="in-class">—</div>
+              <div class="sub" id="in-class-sub">Enter investment and turnover.</div>
+            </div>
+
+            <table class="breakdown" aria-label="How your class was decided">
+              <tbody>
+                <tr><td>Investment test</td><td class="num" id="in-t-inv">—</td></tr>
+                <tr><td>Turnover (net of exports)</td><td class="num" id="in-t-tov">—</td></tr>
+                <tr class="total"><td>Governed by</td><td class="num" id="in-t-gov">—</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Limits used <span class="hint" id="in-limits-note"></span></h3>
+            <table class="breakdown" aria-label="MSME size limits">
+              <thead><tr><th>Class</th><th class="num">Investment ≤</th><th class="num">Turnover ≤</th></tr></thead>
+              <tbody id="in-limits"></tbody>
+            </table>
+            <p class="hint" id="in-source"></p>
+          </section>
+        </div>
+
+        <div class="cols calc">
+          <section class="card">
+            <h2>2 · What you will typically need</h2>
+            <p class="hint">Udyam uploads no files — Aadhaar and PAN are entered and checked online. Confirm the exact list on the portal.</p>
+            <div id="in-checklist"></div>
+            <p class="note" id="in-ready">0 of 0 ready</p>
+          </section>
+
+          <section class="card">
+            <h2>3 · Register — free, official</h2>
+            <p class="note"><strong>Udyam registration costs ₹0.</strong> Anyone who charges you a fee for it is a tout. There is nothing to pay on the official portal.</p>
+            <p>Have the fields above ready, then register here:</p>
+            <div class="btnrow">
+              <a class="btn primary" id="in-portal" href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer">Open the official Udyam portal ↗</a>
+            </div>
+            <p>If you are an informal micro unit without PAN/GST yet, start on the <a id="in-assist" href="https://udyamregistration.gov.in/Udyam_Assist.aspx" target="_blank" rel="noopener noreferrer">Udyam Assist Platform ↗</a>.</p>
+            <p class="note">Give true details. Since 15 October 2026, wilfully false registration details can bring a penalty of ₹1,000–₹50,000 after one warning (MSMED (Amendment) Act, 2026).</p>
+            <div class="btnrow">
+              <button class="btn ghost" data-print type="button">Print this checklist</button>
+              <button class="btn ghost" data-reset="in" type="button">Reset</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- ================= PHILIPPINES ================= -->
+      <div id="panel-ph" class="panel" hidden>
+        <div class="cols calc">
+          <section class="card">
+            <h2>1 · Your business name &amp; scope</h2>
+            <div class="field">
+              <label for="ph-name">Proposed business name</label>
+              <div class="inp">
+                <input type="text" id="ph-name" autocomplete="off" placeholder="e.g. Aling Rosa Sari-Sari Store">
+              </div>
+            </div>
+            <div class="field">
+              <label for="ph-scope">Territorial scope</label>
+              <select id="ph-scope">
+                <option value="">— choose scope —</option>
+                <option value="barangay">Barangay</option>
+                <option value="city">City / Municipality</option>
+                <option value="regional">Regional</option>
+                <option value="national">National</option>
+              </select>
+            </div>
+          </section>
+
+          <section class="card sticky">
+            <h2>Fee &amp; validity</h2>
+            <div class="result-primary">
+              <div class="k">Registration fee (estimate)</div>
+              <div class="v" id="ph-total">—</div>
+              <div class="sub" id="ph-total-sub">Choose a territorial scope.</div>
+            </div>
+            <table class="breakdown" aria-label="DTI fee breakdown">
+              <tbody>
+                <tr><td>Base fee for scope</td><td class="num" id="ph-base">—</td></tr>
+                <tr><td>Documentary stamp tax</td><td class="num" id="ph-dst">—</td></tr>
+                <tr class="total"><td>Total</td><td class="num" id="ph-total-row">—</td></tr>
+                <tr><td>Validity</td><td class="num" id="ph-validity">—</td></tr>
+              </tbody>
+            </table>
+            <p class="note" id="ph-fee-note">These fees are not confirmed in this tool. Check the current fees on the official portal before you pay.</p>
+          </section>
+        </div>
+
+        <div class="cols calc">
+          <section class="card">
+            <h2>2 · What you will typically need</h2>
+            <p class="hint">Confirm the exact list on the portal.</p>
+            <div id="ph-checklist"></div>
+            <p class="note" id="ph-ready">0 of 0 ready</p>
+            <p class="note">A DTI business-name registration reserves a <em>name</em> only. It is <strong>not</strong> a licence to operate — you still need a Barangay clearance, a Mayor's / business permit and BIR registration.</p>
+          </section>
+
+          <section class="card">
+            <h2>3 · Register on the official portal</h2>
+            <p>Register your business name here. Pay inside the portal within the time it states; the certificate is emailed to you.</p>
+            <div class="btnrow">
+              <a class="btn primary" id="ph-portal" href="https://bnrs.dti.gov.ph/" target="_blank" rel="noopener noreferrer">Open the official DTI BNRS portal ↗</a>
+            </div>
+            <div class="btnrow">
+              <button class="btn ghost" data-print type="button">Print this checklist</button>
+              <button class="btn ghost" data-reset="ph" type="button">Reset</button>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <section class="prose">
+        <h2>How this wizard works</h2>
+        <p>In India, your enterprise is <strong>Micro, Small or Medium</strong> by two tests at once — your investment in plant, machinery or equipment, and your annual turnover. You take the <strong>higher</strong> of the two classes: being small on either test makes you small. Turnover is counted <strong>net of export sales</strong>. If you are above the Medium ceiling on either test you are not an MSME. The wizard applies the limits in force since 1 April 2025 and shows you exactly which test decided your class.</p>
+        <p>In the Philippines, a DTI business-name registration secures the <strong>name</strong> you trade under. The fee depends on how wide a territory you register across, and the registration is valid for five years.</p>
+
+        <details class="assumptions">
+          <summary>A worked example (made-up numbers)</summary>
+          <p>A kirana store reports investment of <code>₹8,00,000</code> and turnover of <code>₹45,00,000</code>, with no exports. Both are well within the Micro ceilings (₹2.5 crore investment and ₹10 crore turnover), so the store is <strong>Micro</strong>. If the same store grew to <code>₹15,00,00,000</code> turnover (₹15 crore) it would cross the ₹10 crore Micro turnover ceiling and become <strong>Small</strong>, even though its investment is still tiny — the higher test governs. These numbers are illustrative; enter your own.</p>
+        </details>
+
+        <details class="assumptions">
+          <summary>Assumptions &amp; sources</summary>
+          <p>India size limits are the ones notified by S.O. 1364(E) (21 March 2025), in force from 1 April 2025: Micro — investment ≤ ₹2.5 crore and turnover ≤ ₹10 crore; Small — ≤ ₹25 crore and ≤ ₹100 crore; Medium — ≤ ₹125 crore and ≤ ₹500 crore. Udyam registration is free. Source: <a href="https://udyamregistration.gov.in/" target="_blank" rel="noopener noreferrer">udyamregistration.gov.in</a>.</p>
+          <p>The ₹1,000–₹50,000 penalty for wilfully false registration details is from the MSMED (Amendment) Act, 2026, in force from 15 October 2026. The 45-day payment rule and interest are unchanged.</p>
+          <p>Philippine DTI fees shown (Barangay ₱200, City/Municipality ₱500, Regional ₱1,000, National ₱2,000, plus ₱30 documentary stamp tax) are reported by third-party guides, not confirmed from the government portal in this build — the tool marks them unverified and you should check the current schedule on <a href="https://bnrs.dti.gov.ph/" target="_blank" rel="noopener noreferrer">bnrs.dti.gov.ph</a>.</p>
+          <p>Amounts are held in integer paise/centavos; commas are read only as Indian (1,00,000) or international (100,000) thousands separators. Nothing you type leaves your browser.</p>
+        </details>
+
+        <div class="note">This wizard prepares a registration and points you to the official free portal. It does not file anything for you and cannot make you registered, compliant or eligible — only the government portal does that.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/core.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

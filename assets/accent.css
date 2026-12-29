@@ -1,0 +1,20 @@
+/* Register Me — one accent + the few components this wizard adds on top of the shared kit. */
+:root{--tool:#0f766e}
+
+/* country switch spacing */
+.tabs{margin:22px 0 4px}
+
+/* standalone muted hint paragraph (the span.hint inside .field keeps its own, more specific rule) */
+p.hint{color:var(--ink-3);font-size:.85rem;margin:0 0 12px}
+.card h3{font-size:.95rem;margin:16px 0 6px;color:var(--ink-2)}
+
+/* inline validation: only takes space when it has a message */
+.errline{color:var(--bad);font-size:.8rem;margin-top:5px;min-height:0}
+.errline:empty{display:none}
+
+/* document / field checklist */
+.checkitem{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.checkitem:last-child{border-bottom:none}
+.checkitem input{width:18px;height:18px;flex:0 0 auto;margin-top:2px;accent-color:var(--tool)}
+.checkitem label{font-size:.9rem;color:var(--ink-2);cursor:pointer}
+.checkitem .sub{display:block;font-size:.78rem;color:var(--ink-3)}
